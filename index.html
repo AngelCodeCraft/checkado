@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkado — Controla tus finanzas personales</title>
+  <link rel="icon" href="logo.png" />
+
+  <style>
+    :root {
+      --accent: #007bff;
+      --bg: #f7f9fc;
+      --card: #fff;
+      --text: #222;
+      --muted: #666;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px 10px;
+    }
+    header img {
+      width: 80px;
+      height: 80px;
+    }
+    h1 {
+      margin: 10px 0 5px;
+      font-size: 28px;
+    }
+    p.subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 40px 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+    .hero h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 25px;
+      font-size: 16px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background: #005ee0;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin: 50px 0;
+    }
+    .feature {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+    .feature h3 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    .price {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 30px 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    .price h3 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .price p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 30px 10px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <img src="logo.png" alt="Logo Checkado" />
+    <h1>Checkado</h1>
+    <p class="subtitle">Tu equilibrio financiero, sin complicaciones.</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Controla tus gastos e ingresos con claridad</h2>
+      <p>
+        Checkado te ayuda a entender tus finanzas personales de forma visual y
+        sencilla. Gráficos claros, resúmenes automáticos y tus datos siempre a mano.
+      </p>
+      <button class="btn" id="loginBtn">Acceder con Google</button>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <h3>📊 Gráficos y resumen</h3>
+        <p>Visualiza tus ingresos, gastos y balance mensual en segundos.</p>
+      </div>
+      <div class="feature">
+        <h3>🧾 Exportación PDF</h3>
+        <p>Guarda un informe mensual de tus finanzas con un clic.</p>
+      </div>
+      <div class="feature">
+        <h3>🏷️ Categorías personalizadas</h3>
+        <p>Adapta tus registros a tu estilo de vida.</p>
+      </div>
+    </section>
+
+    <section class="price">
+      <h3>Acceso completo — 3,99 € / mes</h3>
+      <p>Sin publicidad. Sin permanencia. Cancela cuando quieras.</p>
+      <button class="btn" id="joinBtn">Comenzar ahora</button>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Checkado — Todos los derechos reservados
+  </footer>
+
+  <!-- 🔥 FIREBASE LOGIN LIMPIO -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDwvw4j3InxTtvESZVJy5EoOPCApeANZCM",
+      authDomain: "checkado.firebaseapp.com",
+      projectId: "checkado",
+      storageBucket: "checkado.appspot.com",
+      messagingSenderId: "593498123937",
+      appId: "1:593498123937:web:21b2da735bbed30e06cae0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    function login() {
+      signInWithPopup(auth, provider)
+        .then((result) => {
+          console.log("Usuario autenticado:", result.user);
+
+          // 🔥 ya tenemos app.html en la carpeta
+          window.location.href = "app.html";
+        })
+        .catch((err) => {
+          console.error("Error en login:", err);
+          alert("Error al iniciar sesión");
+        });
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", login);
+    document.getElementById("joinBtn").addEventListener("click", login);
+  </script>
+
+</body>
+</html>
+
